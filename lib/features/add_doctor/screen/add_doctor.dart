@@ -1,6 +1,7 @@
 import 'package:doctor/core/constants.dart';
 import 'package:doctor/features/home_screen.dart/cubit/doctor_cubit.dart';
 import 'package:doctor/features/home_screen.dart/cubit/doctor_state.dart';
+import 'package:doctor/features/home_screen.dart/data/doctor_model.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,8 +9,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/widgets/custom_text_field.dart';
 
 class AddDoctor extends StatefulWidget {
-  const new({super.key});
-
+  const new({super.key, this.doctorModel});
+  final DoctorModel? doctorModel;
   @override
   State<AddDoctor> createState() => _AddDoctorState();
 }
@@ -20,6 +21,20 @@ class _AddDoctorState extends State<AddDoctor> {
   final _addressController = TextEditingController();
   final _clinicPhoneNumberController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  void _onTapToUpdateDoctor() {
+    _nameController.text = widget.doctorModel?.name ?? '';
+    _specialtyController.text = widget.doctorModel?.specialty ?? '';
+    _addressController.text = widget.doctorModel?.address ?? '';
+    _clinicPhoneNumberController.text = widget.doctorModel?.clientPhone ?? '';
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    _onTapToUpdateDoctor();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DoctorCubit, DoctorState>(
@@ -30,7 +45,9 @@ class _AddDoctorState extends State<AddDoctor> {
           appBar: AppBar(
             backgroundColor: AppConstance.scaffoldBGColor,
             title: Text(
-              'add_doctor'.tr(context: context),
+              widget.doctorModel != null
+                  ? 'update_doctor'.tr()
+                  : 'add_doctor'.tr(context: context),
               style: TextStyle(fontSize: 22, fontFamily: 'alex'),
             ),
           ),
@@ -43,7 +60,9 @@ class _AddDoctorState extends State<AddDoctor> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'clinic_details_hint'.tr(context: context),
+                    widget.doctorModel != null
+                        ? 'clinic_details_hint_update'.tr()
+                        : 'clinic_details_hint'.tr(context: context),
 
                     style: TextStyle(
                       color: AppConstance.mainColor,
@@ -89,14 +108,27 @@ class _AddDoctorState extends State<AddDoctor> {
                     onTap: () async {
                       //!
                       if (_formKey.currentState!.validate()) {
+                        if (widget.doctorModel != null) {
+                          await cubit.updateDoctor(
+                            widget.doctorModel!.id.toString(),
+                            _nameController.text,
+                            _addressController.text,
+                            _specialtyController.text,
+                            _clinicPhoneNumberController.text,
+                            context,
+                          );
+                          //! update
+                        }
                         //! add
-                        await cubit.addDoctor(
-                          _nameController.text,
-                          _addressController.text,
-                          _specialtyController.text,
-                          _clinicPhoneNumberController.text,
-                          context,
-                        );
+                        else {
+                          await cubit.addDoctor(
+                            _nameController.text,
+                            _addressController.text,
+                            _specialtyController.text,
+                            _clinicPhoneNumberController.text,
+                            context,
+                          );
+                        }
                         _nameController.clear();
                         _addressController.clear();
                         _specialtyController.clear();

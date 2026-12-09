@@ -16,5 +16,10 @@
     "clinic_phone": "رقم العيادة",
     "clinic_phone_required": "من فضلك ادخل رقم العيادة",
     "save_doctor": "حفظ الدكتور",
-    "no_docs": "لا يوجد دكاتره "
+    "no_docs": "لا يوجد دكاتره ",
+    "update_doctor": "تعديل بيانات الدكتور",
+    "clinic_details_hint_update": "عدّل بيانات العيادة اللي هتظهر في الدليل",
+    "doctor_added_success": "الدكتور اتضاف بنجاح",
+    "doctor_deleted_success": "الدكتور اتحذف بنجاح",
+    "doctor_updated_success": "الدكتور اتعدل بنجاح"
 }

@@ -16,5 +16,10 @@
     "clinic_phone": "Clinic phone number",
     "clinic_phone_required": "Please enter the clinic phone number",
     "save_doctor": "Save Doctor",
-    "no_docs": "No Doctors"
+    "no_docs": "No Doctors",
+    "update_doctor": "Edit Doctor",
+    "clinic_details_hint_update": "Update the clinic details displayed in the directory",
+    "doctor_added_success": "Doctor added successfully",
+    "doctor_deleted_success": "Doctor deleted successfully",
+    "doctor_updated_success": "Doctor updated successfully"
 }

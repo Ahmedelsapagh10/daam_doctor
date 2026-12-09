@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:doctor/features/home_screen.dart/data/doctor_model.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
 
@@ -54,7 +55,7 @@ class DoctorCubit extends Cubit<DoctorState> {
       emit(DoctorAddSuccess());
       toastification.show(
         context: context, // optional if you use ToastificationWrapper
-        title: Text('الدكتور اتضاف بنجاح'),
+        title: Text('doctor_added_success'.tr()),
         autoCloseDuration: const Duration(seconds: 5),
       );
     } catch (e) {
@@ -74,7 +75,7 @@ class DoctorCubit extends Cubit<DoctorState> {
       emit(DoctorAddSuccess());
       toastification.show(
         context: context, // optional if you use ToastificationWrapper
-        title: Text('الدكتور اتحذف بنجاح'),
+        title: Text('doctor_deleted_success'.tr()),
         autoCloseDuration: const Duration(seconds: 5),
       );
     } catch (e) {
@@ -83,5 +84,42 @@ class DoctorCubit extends Cubit<DoctorState> {
     }
     //!
   }
+
+  Future<void> updateDoctor(
+    String id,
+
+    String name,
+    String address,
+    String specialty,
+    String clientPhone,
+    BuildContext context,
+  ) async {
+    emit(DoctorUpdateLoading());
+    try {
+      final firebase = FirebaseFirestore.instance.collection('doctors');
+
+      await firebase.doc(id).update({
+        "name": name,
+        "address": address,
+        "specialty": specialty,
+        "phone": clientPhone,
+      });
+
+      emit(DoctorUpdateSuccess());
+      toastification.show(
+        context: context, // optional if you use ToastificationWrapper
+        title: Text('doctor_updated_success'.tr()),
+        autoCloseDuration: const Duration(seconds: 5),
+      );
+      await getDoctor();
+      Navigator.pop(context);
+    } catch (e) {
+      log(e.toString());
+      emit(DoctorUpdateError());
+    }
+    //!
+  }
+
+  //!
 }
 //! collections + document

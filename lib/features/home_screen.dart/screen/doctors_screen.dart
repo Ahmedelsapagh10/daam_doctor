@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:doctor/core/cubit/language_cubit.dart';
 import 'package:doctor/core/cubit/language_state.dart';
+import 'package:doctor/features/add_doctor/screen/add_doctor.dart';
 import 'package:doctor/features/home_screen.dart/cubit/doctor_state.dart';
 import 'package:doctor/features/home_screen.dart/data/doctor_model.dart';
 import 'package:flutter/material.dart';
@@ -101,7 +102,16 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                               docCubit.doctors.removeAt(index);
                               await docCubit.deleteDoctor(item.id, context);
                             } else {
+                              //! >> add doctor
                               log('update');
+                              docCubit.doctors.removeAt(index);
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      AddDoctor(doctorModel: item),
+                                ),
+                              );
                             }
                             setState(() {});
                           },
