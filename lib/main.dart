@@ -5,7 +5,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:toastification/toastification.dart';
 
+import 'features/home_screen.dart/cubit/doctor_cubit.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -30,21 +32,26 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final local = context.locale;
     print('xxxx ${local.languageCode}');
-    return BlocProvider(
-      create: (context) => LanguageCubit(),
-      child: MaterialApp(
-        title: 'app_name'.tr(),
-        debugShowCheckedModeBanner: false,
-        localizationsDelegates: context.localizationDelegates,
-        supportedLocales: context.supportedLocales,
-        locale: context.locale,
-
-        theme: ThemeData(
-          scaffoldBackgroundColor: AppConstance.scaffoldBGColor,
-          colorScheme: .fromSeed(seedColor: AppConstance.mainColor),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => LanguageCubit()),
+        BlocProvider(create: (context) => DoctorCubit()),
+      ],
+      child: ToastificationWrapper(
+        child: MaterialApp(
+          title: 'app_name'.tr(),
+          debugShowCheckedModeBanner: false,
+          localizationsDelegates: context.localizationDelegates,
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
+        
+          theme: ThemeData(
+            scaffoldBackgroundColor: AppConstance.scaffoldBGColor,
+            colorScheme: .fromSeed(seedColor: AppConstance.mainColor),
+          ),
+        
+          home: MainScreen(),
         ),
-
-        home: MainScreen(),
       ),
     );
   }

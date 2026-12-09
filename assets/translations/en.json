@@ -1,3 +1,20 @@
 {
-    "app_name": "Doctor"
+    "app_name": "Doctor",
+    "add": "Add",
+    "doctors": "Doctors",
+    "add_doctor": "Add Doctor",
+    "clinic_details_hint": "Enter the clinic details to display in the directory",
+    "doctor_name": "Name",
+    "doctor_name_hint": "Dr. Ahmed Kamal",
+    "doctor_name_required": "Please enter the doctor's name",
+    "specialty": "Specialty",
+    "specialty_hint": "Ear, nose and throat specialist",
+    "specialty_required": "Please enter the specialty",
+    "city": "City",
+    "city_hint": "Shebin El Kom, Menoufia",
+    "city_required": "Please enter the city",
+    "clinic_phone": "Clinic phone number",
+    "clinic_phone_required": "Please enter the clinic phone number",
+    "save_doctor": "Save Doctor",
+    "no_docs": "No Doctors"
 }

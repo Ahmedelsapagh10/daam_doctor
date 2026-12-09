@@ -38,6 +38,7 @@ dependencies:
   flutter_bloc: ^9.1.2
   cloud_firestore: ^7.2.0
   easy_localization: ^3.0.8
+  toastification: ^3.2.2
 
 
 dev_dependencies:

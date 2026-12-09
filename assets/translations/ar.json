@@ -1,3 +1,20 @@
 {
-    "app_name": "الدكتور"
+    "app_name": "الدكتور",
+    "add": "إضافة",
+    "doctors": "الدكاترة",
+    "add_doctor": "إضافة دكتور",
+    "clinic_details_hint": "اكتب بيانات العياده اللي هتظهر في الدليل",
+    "doctor_name": "الاسم",
+    "doctor_name_hint": "د. احمد كمال",
+    "doctor_name_required": "من فضلك ادخل اسم الدكتور",
+    "specialty": "التخصص",
+    "specialty_hint": "دكتور أنف وأذن",
+    "specialty_required": "من فضلك ادخل اسم التخصص",
+    "city": "المدينة",
+    "city_hint": "المنوفية، شبين الكوم",
+    "city_required": "من فضلك ادخل اسم المدينة",
+    "clinic_phone": "رقم العيادة",
+    "clinic_phone_required": "من فضلك ادخل رقم العيادة",
+    "save_doctor": "حفظ الدكتور",
+    "no_docs": "لا يوجد دكاتره"
 }

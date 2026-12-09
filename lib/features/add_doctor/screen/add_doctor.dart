@@ -1,5 +1,6 @@
 import 'package:doctor/core/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../../../core/widgets/custom_text_field.dart';
 
@@ -11,6 +12,11 @@ class AddDoctor extends StatefulWidget {
 }
 
 class _AddDoctorState extends State<AddDoctor> {
+  final _nameController = TextEditingController();
+  final _specialtyController = TextEditingController();
+  final _addressController = TextEditingController();
+  final _clinicPhoneNumberController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,7 +24,7 @@ class _AddDoctorState extends State<AddDoctor> {
       appBar: AppBar(
         backgroundColor: AppConstance.scaffoldBGColor,
         title: Text(
-          'إضافة دكتور',
+          'add_doctor'.tr(context: context),
           style: TextStyle(fontSize: 22, fontFamily: 'alex'),
         ),
       ),
@@ -26,11 +32,12 @@ class _AddDoctorState extends State<AddDoctor> {
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16),
         child: Form(
+          key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'اكتب بيانات العياده اللي هتظهر في الدليل',
+                'clinic_details_hint'.tr(context: context),
 
                 style: TextStyle(
                   color: AppConstance.mainColor,
@@ -41,36 +48,43 @@ class _AddDoctorState extends State<AddDoctor> {
               ),
               SizedBox(height: 8),
               CustomTextField(
-                title: 'الاسم',
-                label: 'د.احمد كمال',
+                controller: _nameController,
+                title: 'doctor_name'.tr(context: context),
+                label: 'doctor_name_hint'.tr(context: context),
                 keyboardType: TextInputType.text,
 
-                errorMsg: 'من فضلك ادخل اسم الدكتور',
+                errorMsg: 'doctor_name_required'.tr(context: context),
               ),
               CustomTextField(
-                title: 'التخصص',
+                controller: _specialtyController,
+                title: 'specialty'.tr(context: context),
                 keyboardType: TextInputType.text,
-                label: 'دكتور انف واذن',
-                errorMsg: 'من فضلك ادخل اسم التخصص',
+                label: 'specialty_hint'.tr(context: context),
+                errorMsg: 'specialty_required'.tr(context: context),
               ),
               CustomTextField(
-                title: 'المدينة',
-                label: 'المنوفيه شبين الكوم',
+                controller: _addressController,
+                title: 'city'.tr(context: context),
+                label: 'city_hint'.tr(context: context),
                 keyboardType: TextInputType.streetAddress,
 
-                errorMsg: 'من فضلك ادخل اسم المدينة',
+                errorMsg: 'city_required'.tr(context: context),
               ),
               CustomTextField(
+                controller: _clinicPhoneNumberController,
                 keyboardType: TextInputType.phone,
-                title: 'رقم العياده',
+                title: 'clinic_phone'.tr(context: context),
                 label: '01201709414',
-                errorMsg: 'من فضلك ادخل رقم العياده',
+                errorMsg: 'clinic_phone_required'.tr(context: context),
               ),
               SizedBox(height: 8),
 
               InkWell(
                 onTap: () {
                   //!
+                  if (_formKey.currentState!.validate()) {
+                    //! add
+                  }
                 },
                 child: Container(
                   padding: EdgeInsets.all(12),
@@ -81,7 +95,7 @@ class _AddDoctorState extends State<AddDoctor> {
                     color: AppConstance.mainColor,
                   ),
                   child: Text(
-                    'حفظ الدكتور',
+                    'save_doctor'.tr(context: context),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppConstance.whiteColor,
