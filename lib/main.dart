@@ -44,12 +44,12 @@ class MyApp extends StatelessWidget {
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
           locale: context.locale,
-        
+
           theme: ThemeData(
             scaffoldBackgroundColor: AppConstance.scaffoldBGColor,
             colorScheme: .fromSeed(seedColor: AppConstance.mainColor),
           ),
-        
+
           home: MainScreen(),
         ),
       ),

@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:doctor/core/cubit/language_cubit.dart';
 import 'package:doctor/core/cubit/language_state.dart';
 import 'package:doctor/features/home_screen.dart/cubit/doctor_state.dart';
+import 'package:doctor/features/home_screen.dart/data/doctor_model.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -73,66 +76,36 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                       itemCount: docCubit.doctors.length,
                       itemBuilder: (context, index) {
                         var item = docCubit.doctors[index];
-                        return Container(
-                          padding: EdgeInsets.all(8),
-                          margin: EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
+                        return Dismissible(
+                          key: ValueKey(item),
+                          secondaryBackground: Container(
+                            color: Colors.red,
+                            alignment: Alignment.centerRight,
+                            padding: const EdgeInsets.only(right: 20),
+                            child: const Icon(
+                              Icons.delete,
+                              color: Colors.white,
+                            ),
                           ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-
-                            color: AppConstance.whiteColor,
+                          background: Container(
+                            color: Colors.blue,
+                            alignment: Alignment.centerLeft,
+                            padding: const EdgeInsets.only(right: 20),
+                            child: const Icon(
+                              Icons.update,
+                              color: Colors.white,
+                            ),
                           ),
-                          child: Row(
-                            children: [
-                              Flexible(
-                                fit: FlexFit.tight,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      item.name,
-                                      style: TextStyle(
-                                        fontFamily: 'alex',
-                                        fontSize: 22,
-                                      ),
-                                    ),
-                                    Text(
-                                      item.specialty,
-                                      style: TextStyle(
-                                        fontFamily: 'alex',
-                                        fontSize: 12,
-                                        color: Colors.blueGrey,
-                                      ),
-                                    ),
-                                    Text(
-                                      item.address,
-                                      style: TextStyle(
-                                        fontFamily: 'alex',
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.blue,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                              IconButton(
-                                onPressed: () {
-                                  toastification.show(
-                                    context: context, // optional if you use ToastificationWrapper
-                                    title: Text(item.clientPhone),
-                                    autoCloseDuration: const Duration(
-                                      seconds: 5,
-                                    ),
-                                  );
-                                },
-                                icon: Icon(Icons.call, color: Colors.green),
-                              ),
-                            ],
-                          ),
+                          onDismissed: (direction) async {
+                            if (direction == DismissDirection.endToStart) {
+                              docCubit.doctors.removeAt(index);
+                              await docCubit.deleteDoctor(item.id, context);
+                            } else {
+                              log('update');
+                            }
+                            setState(() {});
+                          },
+                          child: CustomDoctorWidget(item: item),
                         );
                       },
                     ),
@@ -140,6 +113,69 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
           },
         );
       },
+    );
+  }
+}
+
+class CustomDoctorWidget extends StatelessWidget {
+  const new({super.key, required this.item});
+
+  final DoctorModel item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(8),
+      margin: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+
+        color: AppConstance.whiteColor,
+      ),
+      child: Row(
+        children: [
+          Flexible(
+            fit: FlexFit.tight,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.name,
+                  style: TextStyle(fontFamily: 'alex', fontSize: 22),
+                ),
+                Text(
+                  item.specialty,
+                  style: TextStyle(
+                    fontFamily: 'alex',
+                    fontSize: 12,
+                    color: Colors.blueGrey,
+                  ),
+                ),
+                Text(
+                  item.address,
+                  style: TextStyle(
+                    fontFamily: 'alex',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.blue,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          IconButton(
+            onPressed: () {
+              toastification.show(
+                context: context, // optional if you use ToastificationWrapper
+                title: Text(item.clientPhone),
+                autoCloseDuration: const Duration(seconds: 5),
+              );
+            },
+            icon: Icon(Icons.call, color: Colors.green),
+          ),
+        ],
+      ),
     );
   }
 }

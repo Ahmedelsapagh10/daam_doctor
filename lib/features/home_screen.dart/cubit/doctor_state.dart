@@ -4,3 +4,6 @@ class DoctorInitial extends DoctorState {}
 class DoctorSuccess extends DoctorState {}
 class DoctorError extends DoctorState {}
 class DoctorLoading extends DoctorState {}
+class DoctorAddSuccess extends DoctorState {}
+class DoctorAddError extends DoctorState {}
+class DoctorAddLoading extends DoctorState {}
