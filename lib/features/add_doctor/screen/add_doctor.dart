@@ -1,7 +1,7 @@
 import 'package:doctor/core/constants.dart';
 import 'package:flutter/material.dart';
 
-import '../../core/widgets/custom_text_field.dart';
+import '../../../core/widgets/custom_text_field.dart';
 
 class AddDoctor extends StatefulWidget {
   const new({super.key});

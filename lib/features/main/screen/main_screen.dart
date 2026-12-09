@@ -1,6 +1,6 @@
 import 'package:doctor/core/constants.dart';
-import 'package:doctor/main/cubit/main_cubit.dart';
-import 'package:doctor/main/cubit/main_state.dart';
+import 'package:doctor/features/main/cubit/main_cubit.dart';
+import 'package:doctor/features/main/cubit/main_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
